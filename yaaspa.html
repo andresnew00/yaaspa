@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAASPA — Cultivating the Next Generation of Civic Leaders</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5C518;
+    --gold-light: #FFD84D;
+    --gold-dark: #D4A900;
+    --black: #0A0A0A;
+    --charcoal: #1A1A1A;
+    --dark: #111111;
+    --mid: #2A2A2A;
+    --muted: #888888;
+    --cream: #FAF7F0;
+    --white: #FFFFFF;
+    --red-accent: #E63946;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--black);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,197,24,0.2);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 42px;
+    height: 42px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--black);
+    letter-spacing: -1px;
+  }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--white);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .logo-sub {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  nav a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+
+  nav a:hover { opacity: 1; color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 10px 22px;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+    letter-spacing: 0.06em;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 120px 48px 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1529390079861-591de354fafa?w=1600&q=80');
+    background-size: cover;
+    background-position: center top;
+    filter: brightness(0.18);
+    z-index: 0;
+  }
+
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(245,197,24,0.12) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    animation: heroFadeIn 1.2s ease forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  @keyframes heroFadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 28px;
+    letter-spacing: -1px;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.2vw, 20px);
+    color: rgba(250,247,240,0.75);
+    max-width: 620px;
+    margin: 0 auto 48px;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    padding: 18px 40px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    border: 2px solid var(--gold);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(245,197,24,0.35);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--cream);
+    padding: 18px 40px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid rgba(250,247,240,0.3);
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-top: 80px;
+    border-top: 1px solid rgba(245,197,24,0.2);
+    padding-top: 48px;
+  }
+
+  .hero-stat {
+    flex: 1;
+    max-width: 220px;
+    text-align: center;
+    padding: 0 24px;
+    border-right: 1px solid rgba(245,197,24,0.15);
+    animation: heroFadeIn 1.2s ease 0.3s forwards;
+    opacity: 0;
+  }
+
+  .hero-stat:last-child { border-right: none; }
+
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .hero-stat-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .vsl-placeholder {
+    position: relative;
+    z-index: 2;
+    margin: 60px auto 0;
+    max-width: 760px;
+    background: rgba(245,197,24,0.06);
+    border: 1px solid rgba(245,197,24,0.2);
+    padding: 40px;
+    text-align: center;
+  }
+
+  .vsl-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .vsl-icon svg { width: 28px; height: 28px; fill: var(--black); }
+
+  .vsl-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .vsl-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* PAIN POINTS */
+  .pain {
+    background: var(--charcoal);
+    padding: 100px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pain::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(245,197,24,0.25);
+    max-width: 60px;
+  }
+
+  .section-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4.5vw, 56px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 48px;
+    max-width: 700px;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .pain-card {
+    background: var(--dark);
+    padding: 40px 36px;
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pain-card:hover {
+    border-color: var(--gold);
+    transform: translateX(4px);
+  }
+
+  .pain-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: rgba(245,197,24,0.08);
+    position: absolute;
+    top: 16px; right: 24px;
+    line-height: 1;
+  }
+
+  .pain-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .pain-card p {
+    font-size: 15px;
+    color: rgba(250,247,240,0.7);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* WHY US */
+  .why {
+    background: var(--black);
+    padding: 100px 48px;
+    position: relative;
+  }
+
+  .why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .why-img {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+  }
+
+  .why-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) saturate(0.9);
+    transition: transform 0.5s;
+  }
+
+  .why-img:hover img { transform: scale(1.03); }
+
+  .why-img-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+    padding: 32px;
+  }
+
+  .why-img-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.5;
+  }
+
+  .why-img-attr {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 10px;
+    font-weight: 700;
+  }
+
+  .why-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 40px 0;
+  }
+
+  .why-stat {
+    background: var(--charcoal);
+    padding: 24px;
+    border-top: 3px solid var(--gold);
+  }
+
+  .why-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .why-stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .why-body {
+    font-size: 16px;
+    color: rgba(250,247,240,0.75);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  /* STEPS */
+  .steps {
+    background: var(--gold);
+    padding: 100px 48px;
+    position: relative;
+  }
+
+  .steps .section-label { color: var(--black); }
+  .steps .section-label::after { background: rgba(0,0,0,0.2); }
+  .steps .section-h2 { color: var(--black); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 56px;
+  }
+
+  .step-card {
+    background: var(--black);
+    padding: 48px 36px;
+    position: relative;
+    transition: transform 0.3s;
+  }
+
+  .step-card:hover { transform: translateY(-6px); }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 20px;
+    opacity: 0.9;
+  }
+
+  .step-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 14px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .step-card p {
+    font-size: 15px;
+    color: rgba(250,247,240,0.65);
+    line-height: 1.7;
+  }
+
+  .steps-cta {
+    margin-top: 56px;
+    text-align: center;
+  }
+
+  /* SOCIAL PROOF */
+  .proof {
+    background: var(--charcoal);
+    padding: 100px 48px;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .testimonial {
+    background: var(--dark);
+    padding: 40px;
+    border-left: 4px solid var(--gold);
+    position: relative;
+    transition: transform 0.3s;
+  }
+
+  .testimonial:hover { transform: translateY(-4px); }
+
+  .testimonial::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: rgba(245,197,24,0.12);
+    position: absolute;
+    top: 10px; left: 24px;
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-size: 15px;
+    color: rgba(250,247,240,0.8);
+    line-height: 1.75;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .testimonial-attr {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .press-logos {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 56px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(245,197,24,0.15);
+  }
+
+  .press-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-right: 8px;
+  }
+
+  .press-item {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border: 1px solid rgba(136,136,136,0.25);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .press-item:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* DONATION */
+  .donate {
+    background: var(--black);
+    padding: 100px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .donate::before {
+    content: 'GIVE';
+    font-family: 'Playfair Display', serif;
+    font-size: 240px;
+    font-weight: 900;
+    color: rgba(245,197,24,0.03);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    letter-spacing: -10px;
+    white-space: nowrap;
+  }
+
+  .donate-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .donate-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 46px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .donate-headline span { color: var(--gold); }
+
+  .donate-body {
+    font-size: 16px;
+    color: rgba(250,247,240,0.7);
+    line-height: 1.75;
+    margin-bottom: 36px;
+  }
+
+  .giving-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tier {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 28px;
+    background: var(--charcoal);
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+
+  .tier:hover, .tier.featured {
+    border-color: var(--gold);
+    background: rgba(245,197,24,0.06);
+  }
+
+  .tier-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+    white-space: nowrap;
+    min-width: 80px;
+  }
+
+  .tier-amount span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    display: block;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .tier-name {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  .tier-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .donate-form-placeholder {
+    background: var(--charcoal);
+    border: 1px solid rgba(245,197,24,0.2);
+    padding: 48px;
+    text-align: center;
+  }
+
+  .donate-form-placeholder .donate-form-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .donate-form-placeholder p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .amount-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .amount-btn {
+    background: var(--dark);
+    border: 1px solid rgba(245,197,24,0.25);
+    color: var(--cream);
+    padding: 14px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .amount-btn:hover, .amount-btn.active {
+    background: rgba(245,197,24,0.12);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .amount-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 24px;
+  }
+
+  .donate-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 18px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .donate-submit:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  /* FAQ */
+  .faq {
+    background: var(--charcoal);
+    padding: 100px 48px;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .faq-item {
+    background: var(--dark);
+    border-left: 2px solid var(--mid);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .faq-item.open { border-color: var(--gold); }
+
+  .faq-q {
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    gap: 16px;
+  }
+
+  .faq-q-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  .faq-toggle {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--black);
+    font-weight: 800;
+    transition: transform 0.2s;
+  }
+
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+  .faq-a {
+    padding: 0 28px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s;
+    font-size: 14px;
+    color: rgba(250,247,240,0.7);
+    line-height: 1.75;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    padding: 0 28px 24px;
+  }
+
+  /* EMAIL OPT-IN */
+  .optin {
+    background: var(--gold);
+    padding: 80px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .optin::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .optin-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .optin h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
+    color: var(--black);
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .optin p {
+    font-size: 16px;
+    color: rgba(10,10,10,0.7);
+    margin-bottom: 32px;
+    line-height: 1.65;
+  }
+
+  .optin-form {
+    display: flex;
+    gap: 8px;
+    max-width: 480px;
+    margin: 0 auto 12px;
+  }
+
+  .optin-form input {
+    flex: 1;
+    padding: 16px 20px;
+    background: var(--black);
+    border: none;
+    color: var(--cream);
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    outline: none;
+  }
+
+  .optin-form input::placeholder { color: rgba(250,247,240,0.4); }
+
+  .optin-submit {
+    background: var(--black);
+    color: var(--gold);
+    border: none;
+    padding: 16px 28px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .optin-submit:hover { background: var(--charcoal); }
+
+  .optin-unsub {
+    font-size: 12px;
+    color: rgba(10,10,10,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 60px 48px 40px;
+    border-top: 1px solid rgba(245,197,24,0.1);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(250,247,240,0.08);
+  }
+
+  .footer-about {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 380px;
+  }
+
+  .footer-about .logo { margin-bottom: 20px; }
+
+  .footer-col h4 {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+    margin-bottom: 20px;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    font-size: 12px;
+    color: rgba(136,136,136,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    header { padding: 16px 24px; }
+    nav { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-stats { flex-wrap: wrap; gap: 0; }
+    .hero-stat { min-width: 50%; border: none; border-bottom: 1px solid rgba(245,197,24,0.15); }
+    .why-layout, .donate-layout, .faq-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 40px; }
+    .optin-form { flex-direction: column; }
+    .optin-submit { width: 100%; }
+    section { padding-left: 24px; padding-right: 24px; }
+    .pain, .proof, .donate, .faq, .steps, .optin { padding-left: 24px; padding-right: 24px; }
+    footer { padding: 40px 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .why-stats { grid-template-columns: 1fr 1fr; }
+    .amount-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="https://yaaspa.com" class="logo">
+    <div class="logo-mark">Y</div>
+    <div>
+      <div class="logo-text">YAASPA</div>
+      <div class="logo-sub">Since 2010 &mdash; Aurora, CO</div>
+    </div>
+  </a>
+  <nav>
+    <a href="https://yaaspa.com/about/">About</a>
+    <a href="https://yaaspa.com/youth-council/">Programs</a>
+    <a href="https://yaaspa.com/events-2/">Events</a>
+    <a href="https://yaaspa.ourpowerbase.net/civicrm/contribute/transact?reset=1&id=1" class="nav-cta">Give Monthly</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-glow"></div>
+
+  <div style="position:relative;z-index:2;width:100%;max-width:1100px;text-align:center;">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Aurora &amp; Denver, Colorado</div>
+      <h1>
+        Young people are ready to lead.
+        <span>They just need you.</span>
+      </h1>
+      <p class="hero-sub">
+        Since 2010, YAASPA has equipped BIPoC youth with the civic tools, career confidence, and racial identity awareness to redefine what's possible in their communities. Your monthly gift keeps that work alive.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://yaaspa.ourpowerbase.net/civicrm/contribute/transact?reset=1&id=1" class="btn-primary">Become a Monthly Supporter</a>
+        <a href="https://yaaspa.com/about/" class="btn-secondary">Meet the Youth</a>
+      </div>
+    </div>
+
+    <div class="vsl-placeholder" style="margin-top:60px;animation:heroFadeIn 1.2s ease 0.6s forwards;opacity:0;">
+      <div class="vsl-icon">
+        <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+      </div>
+      <div class="vsl-label">Watch Our Story</div>
+      <p class="vsl-desc">Replace with your video message from Dr. Mackey or YAASPA youth. A 60 to 90 second personal story converts visitors into supporters more than any headline.</p>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">15+</div>
+        <div class="hero-stat-label">Years of Impact</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">$50k+</div>
+        <div class="hero-stat-label">Disbursed Annually to Youth</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">Multi</div>
+        <div class="hero-stat-label">School Districts Served</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">1</div>
+        <div class="hero-stat-label">Community Hub Won</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="pain">
+  <div class="section-inner">
+    <div class="section-label reveal">The Problem</div>
+    <h2 class="section-h2 reveal">Young people of color are ready to lead. The systems aren't built for them.</h2>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="pain-num">01</div>
+        <h3>Locked Out of Civic Life</h3>
+        <p>Only 25% of 9th graders in Colorado go on to earn a college degree. Youth of color navigate school systems not designed with them in mind, leaving civic leadership spaces almost exclusively white.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-num">02</div>
+        <h3>No Pathways to Social Justice Careers</h3>
+        <p>Career pathways exist in STEM, business, and health sciences. But youth who want to pursue policy, advocacy, and community organizing? There is almost nothing built for them.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-num">03</div>
+        <h3>Racial Identity Ignored</h3>
+        <p>When youth can't see themselves in the systems around them, they disengage. Schools rarely create space for BIPoC youth to understand their identities in a social and political context.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-num">04</div>
+        <h3>Economic Barriers to Participation</h3>
+        <p>Internships and civic experiences are often unpaid. Youth from under-resourced families simply cannot afford to engage without financial support from organizations willing to pay them to learn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-inner">
+    <div class="why-layout">
+      <div class="why-img reveal">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80" alt="Youth engaged in civic programming" loading="lazy">
+        <div class="why-img-overlay">
+          <p class="why-img-quote">"YAASPA opened me to opportunities that helped give me an idea of who I want to be as a professional."</p>
+          <p class="why-img-attr">YAASPA Scholar, Aurora, CO</p>
+        </div>
+      </div>
+      <div>
+        <div class="section-label reveal">Why YAASPA</div>
+        <h2 class="section-h2 reveal" style="font-size:clamp(28px,3.5vw,44px);">We don't talk at youth. We build alongside them.</h2>
+        <p class="why-body reveal">YAASPA was born from the lived experience of Dr. Janiece Mackey, a Black race scholar activist who grew up in Colorado and knew firsthand that youth of color were missing from civic spaces, not because they didn't care, but because nobody built a door for them. Since 2010, YAASPA has been that door.</p>
+        <p class="why-body reveal">We pay youth. We work across school districts. We won the bid to repurpose a closed elementary school into a community hub. We show up in election seasons with youth-researched candidate briefs. This is what real civic investment looks like.</p>
+        <div class="why-stats reveal">
+          <div class="why-stat">
+            <div class="why-stat-num">2010</div>
+            <div class="why-stat-label">Founded in Colorado</div>
+          </div>
+          <div class="why-stat">
+            <div class="why-stat-num">CBS</div>
+            <div class="why-stat-label">Featured by CBS Colorado News</div>
+          </div>
+          <div class="why-stat">
+            <div class="why-stat-num">BRIC</div>
+            <div class="why-stat-label">BRIC Fund Grantee</div>
+          </div>
+          <div class="why-stat">
+            <div class="why-stat-num">DPS</div>
+            <div class="why-stat-label">Denver &amp; Aurora Public Schools Partner</div>
+          </div>
+        </div>
+        <a href="https://yaaspa.ourpowerbase.net/civicrm/contribute/transact?reset=1&id=1" class="btn-primary reveal">Join the Village</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 STEPS -->
+<section class="steps">
+  <div class="section-inner">
+    <div class="section-label reveal">How It Works</div>
+    <h2 class="section-h2 reveal">Three steps to becoming part of something that matters.</h2>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <h3>Choose Your Monthly Amount</h3>
+        <p>Pick a giving tier that fits your life. Whether you start at $15 or $100 per month, every dollar funds a paid internship, a policy workshop, a scholarship, or a healing space for a young person who needs it.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">02</div>
+        <h3>Join the YAASPA Village</h3>
+        <p>You become a named member of the YAASPA Village, our monthly giving community. You get real impact updates, behind-the-scenes access, and the knowledge that your name is on the work being done on the ground.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">03</div>
+        <h3>Watch the Next Generation Rise</h3>
+        <p>Each month, you receive a story of a young person whose trajectory changed because people like you showed up. That student at Advocacy Day at the Capitol. That intern writing policy briefs. They're yours to cheer on.</p>
+      </div>
+    </div>
+    <div class="steps-cta reveal">
+      <a href="https://yaaspa.ourpowerbase.net/civicrm/contribute/transact?reset=1&id=1" class="btn-primary" style="background:var(--black);color:var(--gold);border-color:var(--black);">Give Monthly Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof">
+  <div class="section-inner">
+    <div class="section-label reveal">What People Say</div>
+    <h2 class="section-h2 reveal">Youth. Scholars. Community members. They all felt it.</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial reveal">
+        <p class="testimonial-text">YAASPA is such an amazing organization. It has opened me to many opportunities that helped give me an idea of who I want to be as a professional. I want to get involved with social justice in my community, and YAASPA gave me the road map.</p>
+        <div class="testimonial-attr">YAASPA Scholar</div>
+      </div>
+      <div class="testimonial reveal">
+        <p class="testimonial-text">The students were passionate, attentive, and engaged. Janiece, the founder, is very organized and has an amazingly positive disposition. The opportunities she provides for these young people are impactful and worthwhile.</p>
+        <div class="testimonial-attr">Workshop Presenter, Social Sciences Policy Institute</div>
+      </div>
+      <div class="testimonial reveal">
+        <p class="testimonial-text">I learned more vocabulary and ways to deal with my emotions instead of anger, and I would use this in school when talking about race and trying to educate people. YAASPA gave me a language for things I already felt.</p>
+        <div class="testimonial-attr">YAASPA Youth Participant</div>
+      </div>
+      <div class="testimonial reveal">
+        <p class="testimonial-text">I'm planning to go to Howard and major in marketing. The information is changing my mindset about how much power I have in this world depending on the education I have. YAASPA did that.</p>
+        <div class="testimonial-attr">Noelle, YAASPA Scholar &mdash; CBS Colorado Feature</div>
+      </div>
+    </div>
+    <div class="press-logos reveal">
+      <span class="press-label">Featured in</span>
+      <span class="press-item">CBS Colorado</span>
+      <span class="press-item">BRIC Fund</span>
+      <span class="press-item">DreamSpring</span>
+      <span class="press-item">CU Boulder</span>
+      <span class="press-item">Colorado Succeeds</span>
+    </div>
+  </div>
+</section>
+
+<!-- DONATION -->
+<section class="donate">
+  <div class="section-inner">
+    <div class="donate-layout">
+      <div>
+        <div class="section-label reveal">Become a Village Member</div>
+        <h2 class="donate-headline reveal">Your <span>$25 a month</span> keeps a young leader in the room.</h2>
+        <p class="donate-body reveal">The YAASPA Village is our monthly giving community. When you join, you don't just make a donation. You become part of the infrastructure that keeps a BIPoC youth in an internship, a policy workshop, or a scholarship pipeline. Every month, your name is on that.</p>
+        <div class="giving-tiers reveal">
+          <div class="tier">
+            <div class="tier-amount">$15<span>/ month</span></div>
+            <div>
+              <div class="tier-name">Seedling Member</div>
+              <div class="tier-desc">Monthly impact email with real youth stories. Your name on our online Village Wall. You're in.</div>
+            </div>
+          </div>
+          <div class="tier featured">
+            <div class="tier-amount">$50<span>/ month</span></div>
+            <div>
+              <div class="tier-name">Roots Member</div>
+              <div class="tier-desc">Everything above, plus behind-the-scenes monthly video updates and a handwritten thank-you from Dr. Mackey's team. You're invested.</div>
+            </div>
+          </div>
+          <div class="tier">
+            <div class="tier-amount">$100<span>/ month</span></div>
+            <div>
+              <div class="tier-name">Canopy Member</div>
+              <div class="tier-desc">Everything above, plus early access to our annual impact report, and a quarterly Polaroid-style photo story from the field. You're a cornerstone.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="donate-form-placeholder reveal">
+        <div class="donate-form-head">Start your monthly gift</div>
+        <p>Set it once. Cancel anytime. Change a life every month.</p>
+        <div class="amount-grid">
+          <button class="amount-btn">$15</button>
+          <button class="amount-btn active">$50</button>
+          <button class="amount-btn">$100</button>
+          <button class="amount-btn">$25</button>
+          <button class="amount-btn">$75</button>
+          <button class="amount-btn">Other</button>
+        </div>
+        <div class="amount-note">Monthly giving. Cancel anytime.</div>
+        <a href="https://yaaspa.ourpowerbase.net/civicrm/contribute/transact?reset=1&id=1">
+          <button class="donate-submit">Join the YAASPA Village</button>
+        </a>
+        <p style="margin-top:16px;font-size:12px;color:var(--muted);line-height:1.5;">YAASPA is a registered 501(c)(3) nonprofit. EIN: 27-1970080. Your gift is tax-deductible to the full extent of the law.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="section-inner">
+    <div class="section-label reveal">Questions Answered</div>
+    <h2 class="section-h2 reveal">You asked. We answered.</h2>
+    <div class="faq-grid">
+
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Where does my monthly donation actually go?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">YAASPA uses donations to fund paid youth internships and fellowships, policy workshops and institutes, scholarship support through community college partnerships, and healing-centered programming across multiple school districts in Denver and Aurora.</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Is YAASPA a legitimate nonprofit?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Yes. YAASPA is a registered 501(c)(3) nonprofit organization with EIN 27-1970080, based in Denver, Colorado. Founded in 2010, the organization has been featured by CBS Colorado News, received grants from the BRIC Fund and DreamSpring, and partners with Aurora Public Schools and Denver Public Schools.</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Is my donation tax-deductible?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Yes. As a registered 501(c)(3), all donations to YAASPA are tax-deductible to the full extent allowed by law. You will receive a donation confirmation email you can use for your records.</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Can I cancel my monthly giving at any time?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Absolutely. You can cancel or modify your monthly gift at any time with no penalty. Just email info@yaaspa.net or call (720) 254-0011 and we will take care of it quickly. No hassle, no guilt.</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">What youth do you serve, and where?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">YAASPA primarily serves BIPoC (Black, Indigenous, and People of Color) youth across the Greater Denver and Aurora, Colorado region. Programs operate in multiple school districts including Aurora Public Schools and Denver Public Schools, reaching middle school, high school, and young adult participants.</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">How will I know my gift is making a difference?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Monthly Village members receive regular impact updates including real stories from youth in the programs. At higher tiers, you receive behind-the-scenes video updates and Polaroid-style photo stories from the field. You won't wonder what happened to your money.</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">What is the YAASPA Village?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">The YAASPA Village is our monthly giving community. Members at any tier become named supporters whose ongoing contributions fund the paid internship slots, policy institutes, and scholarship partnerships that make YAASPA's work possible. Being part of the Village means you are part of the infrastructure, not just a one-time helper.</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Can I volunteer instead of or in addition to giving?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Yes. YAASPA welcomes volunteers, especially those with expertise in social sciences, policy, public health, education, or legal fields. You can fill out their volunteer form at yaaspa.com or email info@yaaspa.net to learn about current opportunities.</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">What is the ABC Collective and the community hub project?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">YAASPA won a competitive bid from Aurora Public Schools to repurpose Paris Elementary School, a closed school, into a community hub anchored in social determinants of health. The ABC Collective is a shared governance model YAASPA created to steward this project, making it one of the most significant community investments in YAASPA's history.</div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">How do I get my organization or school involved with YAASPA?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">YAASPA actively partners with schools, community colleges, and community organizations. Visit yaaspa.com/work-with-us-2 or reach out directly at info@yaaspa.net or (720) 254-0011. They have a structured partnership pathway for school districts, funders, and community groups.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL OPT-IN -->
+<section class="optin">
+  <div class="optin-inner">
+    <h2>Not ready to give? Stay connected to the work.</h2>
+    <p>Get real stories from YAASPA's programs directly in your inbox. No fluff, no spam. Just the honest work of young people changing Colorado.</p>
+    <div class="optin-form">
+      <input type="email" placeholder="Your email address">
+      <button class="optin-submit">Stay Connected</button>
+    </div>
+    <p class="optin-unsub">Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-about">
+      <a href="https://yaaspa.com" class="logo">
+        <div class="logo-mark">Y</div>
+        <div>
+          <div class="logo-text">YAASPA</div>
+          <div class="logo-sub">Est. 2010 — Aurora, Colorado</div>
+        </div>
+      </a>
+      <p>Young Aspiring Americans for Social and Political Activism cultivates BIPoC youth to be civically engaged in community and career. Through activism and education, we redefine the standards to pull down the barriers.</p>
+      <p style="margin-top:14px;">EIN: 27-1970080 &nbsp;&bull;&nbsp; 501(c)(3) Nonprofit</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <a href="https://yaaspa.com/youth-council/">Youth Council</a>
+      <a href="https://yaaspa.com/civic-engagement/">Civic Engagement</a>
+      <a href="https://yaaspa.com/summer-programming/">Summer Programming</a>
+      <a href="https://yaaspa.com/artivism-summer-camp/">ARTivism Camp</a>
+      <a href="https://yaaspa.com/y-incubator/">Y Incubator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <a href="https://yaaspa.ourpowerbase.net/civicrm/contribute/transact?reset=1&id=1">Give Monthly</a>
+      <a href="https://yaaspa.com/work-with-us-2/">Partner With Us</a>
+      <a href="https://yaaspa.com/careers/">Careers</a>
+      <a href="https://yaaspa.com/contact/">Contact</a>
+      <a href="https://x.com/yaaspa">Twitter / X</a>
+      <a href="https://www.instagram.com/yaaspa">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 Young Aspiring Americans for Social and Political Activism. All Rights Reserved.</span>
+    <span>PO Box 202092, Denver, CO 80220 &nbsp;&bull;&nbsp; <a href="mailto:info@yaaspa.net">info@yaaspa.net</a> &nbsp;&bull;&nbsp; (720) 254-0011</span>
+  </div>
+</footer>
+
+<script>
+  // FAQ Toggle
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Amount button toggle
+  document.querySelectorAll('.amount-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Stagger sibling reveals
+  document.querySelectorAll('.pain-grid, .steps-grid, .testimonials-grid, .why-stats, .giving-tiers').forEach(grid => {
+    const children = grid.querySelectorAll('.reveal');
+    children.forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.1}s`;
+    });
+  });
+</script>
+</body>
+</html>
